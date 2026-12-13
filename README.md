@@ -187,4 +187,4 @@ See [doc/15-contributing.md](doc/15-contributing.md). Short version: one change 
 
 ---
 
-MIT © Centaur Animator contributors
+MIT © kuja
