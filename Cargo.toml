@@ -1,0 +1,106 @@
+[package]
+name = "centaur-animator"
+version = "0.1.0"
+edition = "2021"
+description = "2D chibi animation studio — rig editor, hero creator, property builder, MP4 export"
+license = "MIT"
+repository = "https://github.com/IkuzaDev/centaur-animator"
+homepage = "https://github.com/IkuzaDev/centaur-animator"
+readme = "README.md"
+keywords = ["animation", "2d", "rigging", "egui", "video"]
+categories = ["graphics", "multimedia::video"]
+
+
+[lib]
+name = "anim_studio"
+path = "src/lib.rs"
+
+[[bin]]
+name = "CA"
+path = "src/main.rs"
+
+[[bin]]
+name = "CAH"
+path = "src/bin/headless.rs"
+
+[[bin]]
+name = "preset_test"
+path = "src/bin/preset_test.rs"
+
+[[bin]]
+name = "worker_test"
+path = "src/bin/worker_test.rs"
+
+[[bin]]
+name = "probe"
+path = "src/bin/probe.rs"
+
+[[bin]]
+name = "hand_probe"
+path = "src/bin/hand_probe.rs"
+
+[[bin]]
+name = "limb_sheet"
+path = "src/bin/limb_sheet.rs"
+
+[[bin]]
+name = "play_strip"
+path = "src/bin/play_strip.rs"
+
+[[bin]]
+name = "anim_play_test"
+path = "src/bin/anim_play_test.rs"
+
+[[bin]]
+name = "part_test"
+path = "src/bin/part_test.rs"
+
+[[bin]]
+name = "frame_test"
+path = "src/bin/frame_test.rs"
+
+[[bin]]
+name = "stage_test"
+path = "src/bin/stage_test.rs"
+
+[[bin]]
+name = "anim_test"
+path = "src/bin/anim_test.rs"
+
+[[bin]]
+name = "perf_test"
+path = "src/bin/perf_test.rs"
+
+[[bin]]
+name = "rig_test"
+path = "src/bin/rig_test.rs"
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = ["glow", "x11", "default_fonts", "clipboard"] }
+egui = "0.37"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.15"
+png = "0.17"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+base64 = "0.22"
+rodio = { version = "=0.20.1", default-features = false, features = ["wav", "mp3", "flac", "vorbis", "symphonia-aac", "symphonia-isomp4"] }
+fontdue = "0.9"
+openh264 = "=0.9.10"
+mp4 = "=0.14.0"
+fdk-aac = "=0.8.0"
+ebur128 = "=0.1.11"
+symphonia = { version = "0.5", default-features = false, features = ["aac", "isomp4", "mp3", "wav", "pcm", "flac", "ogg", "vorbis"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+msedge-tts = { version = "=0.4.1", default-features = false, features = ["tokio-runtime"] }
+tokio = { version = "1", features = ["rt", "time", "net", "macros"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+
+[patch.crates-io]
+mp4 = { path = "vendor/mp4" }
+fdk-aac-sys = { path = "vendor/fdk-aac-sys" }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 1
